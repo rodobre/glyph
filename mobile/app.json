@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Glyph",
+    "slug": "glyph-text-playground",
+    "version": "1.0.0",
+    "platforms": ["ios", "android"],
+    "android": { "softwareKeyboardLayoutMode": "resize" }
+  }
+}

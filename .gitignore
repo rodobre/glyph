@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.expo/
+*.zip
+*.log
+.env*
+.DS_Store
+Thumbs.db
+/index.html
+/mobile/android/
+/mobile/ios/
