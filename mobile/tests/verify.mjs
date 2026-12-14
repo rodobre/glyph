@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 const read = (file) => readFileSync(file, 'utf8')
 for (const file of ['index.js', 'GlyphEditor.js', 'count.mjs']) {
   assert.doesNotMatch(
-    read(file),
+    read('src/' + file),
     /WebView|editor-html|<iframe|contenteditable/i,
   )
 }
@@ -18,7 +18,7 @@ for (const os of ['android', 'ios']) {
 }
 for (const mode of ['system', 'fallback']) {
   if (mode === 'fallback') Intl.Segmenter = undefined
-  const { countCharacters } = await import('./count.mjs?' + mode)
+  const { countCharacters } = await import('../src/count.mjs?' + mode)
   for (const [text, n] of [
     ['', 0],
     ['こんにちは', 5],

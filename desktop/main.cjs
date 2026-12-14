@@ -15,7 +15,7 @@ function openEditor() {
   })
   win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }))
   win.webContents.on('will-navigate', (event) => event.preventDefault())
-  win.loadFile(path.join(__dirname, 'index.html'))
+  win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'))
 }
 app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler(

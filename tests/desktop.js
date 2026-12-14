@@ -1,7 +1,7 @@
 import { _electron } from 'playwright-core'
 import assert from 'node:assert/strict'
 const app = await _electron.launch({
-  args: ['desktop.cjs', '--glyph-test'],
+  args: ['desktop/main.cjs', '--glyph-test'],
   timeout: 15000,
 })
 try {

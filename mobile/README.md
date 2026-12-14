@@ -12,13 +12,13 @@ Use Node 24 and pnpm 11.25. From this folder run
 Open with a compatible Expo Go client or development build. To export and check the JS bundles run
 
     pnpm run export
-    node verify.mjs
+    pnpm test
 
 The exports need the Expo runtime. Device builds require the Android SDK or macOS with Xcode for iOS.
 
 ## Integrate
 
-Import GlyphEditor from ./GlyphEditor. The component accepts label, initialText, onChange and editorRef. onChange receives drafts, including intermediate composition. Do not feed draft text back as a replacement. The ref exposes focus(), blur() and set(text). Explicit replacements create a new edit session, discard the previous selection and undo history and request focus.
+Import GlyphEditor from `./src/GlyphEditor`. The component accepts label, initialText, onChange and editorRef. onChange receives drafts, including intermediate composition. Do not feed draft text back as a replacement. The ref exposes focus(), blur() and set(text). Explicit replacements create a new edit session, discard the previous selection and undo history and request focus.
 
 ## Device checks
 

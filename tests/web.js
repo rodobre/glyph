@@ -9,7 +9,7 @@ for (const channel of ['chrome', 'msedge']) {
     console.log(channel, browser.version())
     const errors = []
     page.on('pageerror', (e) => errors.push(e.message))
-    await page.goto(pathToFileURL('index.html').href)
+    await page.goto(pathToFileURL('dist/index.html').href)
     const field = page.getByRole('textbox', { name: 'Your text' })
     const cdp = await page.context().newCDPSession(page)
     const check = async (expected) => {
@@ -127,7 +127,7 @@ for (const engine of [webkit, chromium]) {
       await p.addInitScript(() => {
         delete window.EditContext
       })
-    await p.goto(pathToFileURL('index.html').href)
+    await p.goto(pathToFileURL('dist/index.html').href)
     await p.waitForSelector('iframe', { timeout: 3000 })
     const f = p.frames()[1]
     const field = f.getByRole('textbox', { name: 'Your text' })

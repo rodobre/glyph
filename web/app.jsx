@@ -1,6 +1,6 @@
 import React, { useState, useRef } from 'react'
 import { createRoot } from 'react-dom/client'
-import { TextField, supported } from './TextField.jsx'
+import { TextField, supported } from './components/TextField.jsx'
 import { inspect } from './inspect.js'
 function Playground() {
   const [value, setValue] = useState(''),

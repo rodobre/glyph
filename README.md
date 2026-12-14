@@ -2,7 +2,7 @@
 
 Glyph is a single-line text editing playground for React, Electron and Expo. The web experiment asks how much of a text field you can build without an HTML `input`, `textarea` or `contenteditable`. The mobile app uses native text controls and runs without a WebView.
 
-![Glyph showing Japanese, Romanian and emoji in a single text field](preview.png)
+![Glyph showing Japanese, Romanian and emoji in a single text field](assets/preview.png)
 
 ## Try it locally
 
@@ -13,23 +13,36 @@ pnpm install --frozen-lockfile
 pnpm build
 ```
 
-Open the generated `index.html` in your browser. The demo works offline. Load the emoji sample and expand **Unicode inspector**. The 👩🏽‍💻 sequence counts as one grapheme, four Unicode code points and seven UTF-16 units. Try Arabic to check right-to-left editing, or switch to a Japanese input method and convert a word.
+Open the generated `dist/index.html` in your browser. The demo works offline. Load the emoji sample and expand **Unicode inspector**. The 👩🏽‍💻 sequence counts as one grapheme, four Unicode code points and seven UTF-16 units. Try Arabic to check right-to-left editing, or switch to a Japanese input method and convert a word.
+
+## Project layout
+
+See [AGENTS.md](AGENTS.md) for design decisions, validation results and known limitations.
+
+| Folder | Contents |
+| --- | --- |
+| [web/](web/) | React demo, editor components, Unicode inspector and styles |
+| [desktop/](desktop/) | Electron main process |
+| [mobile/](mobile/) | Standalone Expo app with its own source and tests |
+| [assets/](assets/) | README preview image |
+| [scripts/](scripts/) | Offline web build |
+| [tests/](tests/) | Browser and Electron checks |
 
 ## How it works
 
 | Target | Editing path | Entry point |
 | --- | --- | --- |
-| Browsers with EditContext | The OS handles IME composition. React hosts the visible DOM text, selection and custom caret. | [TextField.jsx](TextField.jsx) |
-| Other modern browsers | A visible iframe isolates a document with designMode enabled. | [DocumentField.jsx](DocumentField.jsx) |
-| Electron | A sandboxed Chromium window loads the locally built demo. | [desktop.cjs](desktop.cjs) |
-| Expo for iOS and Android | React Native TextInput uses the platform keyboard and selection system. | [mobile/GlyphEditor.js](mobile/GlyphEditor.js) |
+| Browsers with EditContext | The OS handles IME composition. React hosts the visible DOM text, selection and custom caret. | [TextField.jsx](web/components/TextField.jsx) |
+| Other modern browsers | A visible iframe isolates a document with designMode enabled. | [DocumentField.jsx](web/components/DocumentField.jsx) |
+| Electron | A sandboxed Chromium window loads the locally built demo. | [main.cjs](desktop/main.cjs) |
+| Expo for iOS and Android | React Native TextInput uses the platform keyboard and selection system. | [mobile/src/GlyphEditor.js](mobile/src/GlyphEditor.js) |
 
 ### React usage
 
 ```jsx
 import React, { useRef } from 'react'
-import { TextField } from './TextField.jsx'
-import './style.css'
+import { TextField } from './web/components/TextField.jsx'
+import './web/style.css'
 
 export function Example({ onChange }) {
   const api = useRef(null)

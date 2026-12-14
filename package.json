@@ -3,10 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.js",
-    "test": "node test.js",
-    "desktop": "electron desktop.cjs",
-    "test:desktop": "node desktop-test.js"
+    "build": "node scripts/build.js",
+    "test": "node tests/web.js",
+    "desktop": "electron desktop/main.cjs",
+    "test:desktop": "node tests/desktop.js"
   },
   "dependencies": {
     "react": "^19.3.1",

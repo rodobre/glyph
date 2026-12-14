@@ -2,8 +2,9 @@
   "name": "glyph-mobile",
   "version": "1.0.0",
   "private": true,
-  "main": "index.js",
+  "main": "src/index.js",
   "scripts": {
+    "test": "node tests/verify.mjs",
     "start": "expo start",
     "export": "expo export --platform all"
   },

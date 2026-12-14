@@ -1,4 +1,4 @@
-import { segments } from './TextField.jsx'
+import { segments } from './components/TextField.jsx'
 
 // Keep the preview bounded even for a long paste.
 export function inspect(value) {
